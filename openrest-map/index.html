@@ -1,7 +1,125 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#075c59"><meta name="description" content="Find freely accessible public resting places in Japan. Open data from OpenRest."><title>OpenRest Map | Rashed Lab</title><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous"><link rel="stylesheet" href="style.css"><script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script defer src="config.js"></script><script defer src="app.js"></script><link rel="stylesheet" href="openrest-ui.css"></head><body class="or-site or-map"><header class="or-header"><div class="or-top"><div class="or-brand"><img src="openrest-icon.png" alt=""><span><b>OpenRest Japan</b><small>RASHED LAB · OPEN DATA</small></span></div><div class="or-tools"><span class="or-scope" data-or-en="Public apps" data-or-ja="市民向けアプリ">Public apps</span><button type="button" id="lang" class="or-lang" aria-label="Change language / 言語切替">日本語</button></div></div><nav class="or-nav or-nav-public" aria-label="Public applications"><a href="../openrest-map/" data-or-en="Map" data-or-ja="地図" aria-current="page">Map</a><a href="../openrest-collector/" data-or-en="Collect" data-or-ja="登録">Collect</a></nav></header>
-<main><section class="hero or-hero"><div><p class="eyebrow" data-t="eyebrow">CITIZEN SCIENCE / OPEN DATA</p><h1 data-t="headline">Find a place to pause.</h1><p data-t="intro">Discover public seating with the features you need for a more comfortable walk.</p></div><div class="actions"><button id="locate" class="primary" data-t="near">◎ Find near me</button><button id="fit" data-t="fit">Show all places</button></div></section>
-<div id="notice" class="notice" role="status"></div><div class="or-panel"><div class="or-actions"><strong data-or-en="Help build the map" data-or-ja="地図づくりに参加">Help build the map</strong><button type="button" class="or-btn" id="reference">View reported places (unverified)</button><a class="or-btn" href="../openrest-collector/#survey-targets" data-or-en="Choose a survey target" data-or-ja="調査候補を選ぶ">Choose a survey target</a><a class="or-btn" href="../openrest-collector/" data-or-en="Record a resting place" data-or-ja="休憩施設を登録">Record a resting place</a></div></div><div id="status" class="status" role="status" aria-live="polite"></div>
-<section class="stats" aria-label="Dataset summary"><div><strong id="total">0</strong><span data-t="total">Published places</span></div><div><strong id="covered">0</strong><span data-t="covered">With shelter</span></div><div><strong id="stepfree">0</strong><span data-t="stepfree">Observed step-free</span></div><div><strong id="matches">0</strong><span data-t="matches">Matching filters</span></div></section>
-<section class="workspace"><aside class="panel"><div class="panelhead"><h2 data-t="filters">Find your resting spot</h2><button id="reset" class="quiet" data-t="reset">Reset</button></div><label for="search" data-t="search">Search by type, park or record ID</label><input type="search" id="search" placeholder="Bench, shelter…"><label for="type" data-t="type">Facility type</label><select id="type"></select><fieldset><legend data-t="features">Required features (confirmed yes)</legend><div id="features"></div></fieldset><label for="minseats" data-t="minseats">Minimum seats</label><select id="minseats"><option value="0" data-t="any">Any / unknown</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select><label for="radius" data-t="radius">Distance from me</label><select id="radius" disabled><option value="0" data-t="anydistance">Any distance</option><option value="250">250 m</option><option value="500">500 m</option><option value="1000">1 km</option><option value="2000">2 km</option></select><p class="hint" data-t="filterhelp">Unknown attributes never count as confirmed features. Distance is straight-line, not walking distance.</p><hr><div class="panelhead"><h2 data-t="results">Resting places</h2><span id="listcount"></span></div><div id="results" class="results" aria-live="polite"></div></aside><section class="mapsection"><div id="map" aria-label="Map of resting places"></div><div class="mapfoot"><span><i class="dot"></i><span data-t="bench">Seating</span></span><span><i class="dot covered"></i><span data-t="covered">With shelter</span></span><span><i class="dot me"></i><span data-t="yourlocation">Your location</span></span></div><section id="detail" class="detail" aria-live="polite"><h2 data-t="select">Select a resting place</h2><p data-t="selecthelp">Tap a marker or a result to see its observed characteristics.</p></section></section></section>
-<section class="data"><div><h2 data-or-en="Explore a fictional example" data-or-ja="架空のサンプル">Explore a fictional example</h2><p class="hint" data-or-en="Practice using the map with invented locations. Do not use demo locations for navigation." data-or-ja="架空の地点で地図の操作を練習できます。移動案内には使用しないでください。">Practice using the map with invented locations. Do not use demo locations for navigation.</p><p id="release" class="hint"></p></div><div class="actions"><button id="demo" data-t="demo">Try fictional demo</button></div></section>
-<section class="about"><h2 data-t="about">About OpenRest</h2><p data-t="caution">Observations may be outdated or incomplete. A step-free observation is not an accessibility certification. Seating availability, opening hours and access are not guaranteed. Unmapped areas may still contain resting places.</p><p data-t="privacy">Location is requested only when you tap Find near me; coordinates are used in your browser, not uploaded by OpenRest. Map tiles are served by OpenStreetMap and the map library by a CDN. Tile requests reveal the viewed area to the map provider.</p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></section></main><footer class="or-footer"><span>OpenRest Japan · Rashed Lab</span><span data-or-en="Citizen science · v2.2" data-or-ja="市民科学 · v2.2">Citizen science · v2.2</span></footer><script defer src="openrest-ui.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#075c59">
+    <meta name="description" content="Find freely accessible public resting places in Japan. Open data from OpenRest.">
+    <title>OpenRest Map | Rashed Lab</title>
+    <link rel="icon" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script defer src="config.js"></script>
+    <script defer src="app.js"></script>
+    <link rel="stylesheet" href="openrest-ui.css">
+  </head>
+  <body class="or-site or-map">
+    <header class="or-header">
+      <div class="or-top">
+        <div class="or-brand">
+          <img src="openrest-icon.png" alt="">
+          <span><b>OpenRest Japan</b><small>RASHED LAB · OPEN DATA</small></span>
+        </div>
+        <div class="or-tools"><span class="or-scope" data-or-en="Public apps" data-or-ja="市民向けアプリ">Public apps</span><button type="button" id="lang" class="or-lang" aria-label="Change language / 言語切替">日本語</button></div>
+      </div>
+      <nav class="or-nav or-nav-public" aria-label="Public applications">
+        <a href="../openrest-map/" data-or-en="Map" data-or-ja="地図" aria-current="page">Map</a>
+        <a href="../openrest-collector/" data-or-en="Collect" data-or-ja="登録">Collect</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero or-hero">
+        <div>
+          <p class="eyebrow" data-t="eyebrow">CITIZEN SCIENCE / OPEN DATA</p>
+          <h1 data-t="headline">Find a place to pause.</h1>
+          <p data-t="intro">Discover public seating with the features you need for a more comfortable walk.</p>
+        </div>
+        <div class="actions"><button id="locate" class="primary" data-t="near">◎ Find near me</button><button id="fit" data-t="fit">Show all places</button></div>
+      </section>
+      <div id="notice" class="notice" role="status"></div>
+      <div class="or-panel">
+        <div class="or-actions">
+          <strong data-or-en="Help build the map" data-or-ja="地図づくりに参加">Help build the map</strong>
+          <button type="button" class="or-btn" id="reference">View reported places (unverified)</button>
+          <a class="or-btn" href="../openrest-collector/#survey-targets" data-or-en="Choose a survey target" data-or-ja="調査候補を選ぶ">Choose a survey target</a>
+          <a class="or-btn" href="../openrest-collector/" data-or-en="Record a resting place" data-or-ja="休憩施設を登録">Record a resting place</a>
+        </div>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <section class="stats" aria-label="Dataset summary">
+        <div><strong id="total">0</strong><span data-t="total">Published places</span></div>
+        <div><strong id="covered">0</strong><span data-t="covered">With shelter</span></div>
+        <div><strong id="stepfree">0</strong><span data-t="stepfree">Observed step-free</span></div>
+        <div><strong id="matches">0</strong><span data-t="matches">Matching filters</span></div>
+      </section>
+      <section class="workspace">
+        <aside class="panel">
+          <div class="panelhead">
+            <h2 data-t="filters">Find your resting spot</h2>
+            <button id="reset" class="quiet" data-t="reset">Reset</button>
+          </div>
+          <label for="search" data-t="search">Search by type, park or record ID</label><input type="search" id="search" placeholder="Bench, shelter…"><label for="type" data-t="type">Facility type</label>
+          <select id="type"></select>
+          <fieldset>
+            <legend data-t="features">Required features (confirmed yes)</legend>
+            <div id="features"></div>
+          </fieldset>
+          <label for="minseats" data-t="minseats">Minimum seats</label>
+          <select id="minseats">
+            <option value="0" data-t="any">Any / unknown</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5</option>
+          </select>
+          <label for="radius" data-t="radius">Distance from me</label>
+          <select id="radius" disabled>
+            <option value="0" data-t="anydistance">Any distance</option>
+            <option value="250">250 m</option>
+            <option value="500">500 m</option>
+            <option value="1000">1 km</option>
+            <option value="2000">2 km</option>
+          </select>
+          <p class="hint" data-t="filterhelp">Unknown attributes never count as confirmed features. Distance is straight-line, not walking distance.</p>
+          <hr>
+          <div class="panelhead">
+            <h2 data-t="results">Resting places</h2>
+            <span id="listcount"></span>
+          </div>
+          <div id="results" class="results" aria-live="polite"></div>
+        </aside>
+        <section class="mapsection">
+          <div id="map" aria-label="Map of resting places"></div>
+          <div class="mapfoot">
+            <span><i class="dot"></i><span data-t="bench">Seating</span></span>
+            <span><i class="dot covered"></i><span data-t="covered">With shelter</span></span>
+            <span><i class="dot me"></i><span data-t="yourlocation">Your location</span></span>
+          </div>
+          <section id="detail" class="detail" aria-live="polite">
+            <h2 data-t="select">Select a resting place</h2>
+            <p data-t="selecthelp">Tap a marker or a result to see its observed characteristics.</p>
+          </section>
+        </section>
+      </section>
+      <section class="data">
+        <div>
+          <h2 data-or-en="Explore a fictional example" data-or-ja="架空のサンプル">Explore a fictional example</h2>
+          <p class="hint" data-or-en="Practice using the map with invented locations. Do not use demo locations for navigation." data-or-ja="架空の地点で地図の操作を練習できます。移動案内には使用しないでください。">Practice using the map with invented locations. Do not use demo locations for navigation.</p>
+          <p id="release" class="hint"></p>
+        </div>
+        <div class="actions"><button id="demo" data-t="demo">Try fictional demo</button></div>
+      </section>
+      <section class="about">
+        <h2 data-t="about">About OpenRest</h2>
+        <p data-t="caution">Observations may be outdated or incomplete. A step-free observation is not an accessibility certification. Seating availability, opening hours and access are not guaranteed. Unmapped areas may still contain resting places.</p>
+        <p data-t="privacy">Location is requested only when you tap Find near me; coordinates are used in your browser, not uploaded by OpenRest. Map tiles are served by OpenStreetMap and the map library by a CDN. Tile requests reveal the viewed area to the map provider.</p>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      </section>
+    </main>
+    <footer class="or-footer"><span>OpenRest Japan · Rashed Lab</span><span data-or-en="Citizen science · v2.2" data-or-ja="市民科学 · v2.2">Citizen science · v2.2</span></footer>
+    <script defer src="openrest-ui.js"></script>
+  </body>
+</html>
